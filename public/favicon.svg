@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Background -->
+  <rect width="64" height="64" fill="#0D0D12"/>
+
+  <!-- Subtle dot grid -->
+  <pattern id="dots" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+    <circle cx="1" cy="1" r="0.6" fill="rgba(255,255,255,0.06)"/>
+  </pattern>
+  <rect width="64" height="64" fill="url(#dots)"/>
+
+  <!-- H -->
+  <line x1="14" y1="18" x2="14" y2="46" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="14" y1="32" x2="30" y2="32" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="30" y1="18" x2="30" y2="46" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- T -->
+  <line x1="33" y1="18" x2="53" y2="18" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="43" y1="18" x2="43" y2="46" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+</svg>
