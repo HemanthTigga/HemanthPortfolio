@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import { ArrowUpRight, MapPin, Sparkles, Download } from "lucide-react";
+import { ArrowUpRight, MapPin, Download } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Textarea } from "../components/ui/textarea";
