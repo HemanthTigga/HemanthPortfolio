@@ -22,7 +22,7 @@
   user-select: none;
 }
 @media (max-width: 767px) {
-  .shelf-hero { --H: min(68vw, 43svh); }
+  .shelf-hero { --H: min(82vw, 50svh); } /* bigger books on phones */
 }
 
 /* Native cursor is hidden only inside the hero, only on fine pointers. */
@@ -244,18 +244,23 @@ a.sh-box:hover, button.sh-box:hover { background: var(--ink); color: var(--paper
 /* ── Mobile ── */
 @media (max-width: 767px) {
   .sh-top { height: 64px; padding: 0 16px; }
-  .sh-logo-name { font-size: 15px; white-space: nowrap; }
-  .sh-logo-sub { font-size: 9px; letter-spacing: 0.1em; padding-left: 0.1em; white-space: nowrap; }
+  .sh-logo-name { font-size: 16px; white-space: nowrap; }
+  .sh-logo-sub { font-size: 9px; letter-spacing: 0.1em; padding-left: 0; white-space: nowrap; }
   .sh-right { gap: 6px; }
   .sh-right .sh-box { white-space: nowrap; padding: 0 8px; }
-  .sh-status { gap: 6px; }
-  /* phones: only the status dot (the words need the room), and the logo sits in the space between dot and buttons */
-  .sh-top { grid-template-columns: auto 1fr auto; column-gap: 10px; }
-  .sh-top .sh-logo { justify-self: center; }
-  .sh-status > span:last-child { display: none; }
+  /* phones: the logo sits at the left and the controls at the right; "Open to roles" moves out of the crowded bar into
+     the empty space above the tabs, as a labelled pill (it used to be an unlabelled green dot) */
+  .sh-top { grid-template-columns: 1fr auto; column-gap: 10px; }
+  .sh-top .sh-logo { justify-self: start; align-items: flex-start; text-align: left; }
+  .sh-status {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    top: calc(50dvh - var(--H) / 2 - 126px);
+    gap: 8px; padding: 6px 14px 6px 11px; border: 1px solid var(--rule); border-radius: 999px; white-space: nowrap;
+  }
+  .sh-status > span:last-child { display: inline; }
   .sh-lbl { font-size: 11px; }
   .sh-foot-nav a { padding: 8px 2px; }
-  .sh-status .txt-long { display: none; }
+  .sh-status .txt-long { display: inline; }
   .sh-tab { padding: 0 9px; height: 32px; }
   .sh-tab-ind { height: 32px; }
   .sh-tabs { top: calc(50% - var(--H) / 2 - 80px); }
@@ -268,12 +273,14 @@ a.sh-box:hover, button.sh-box:hover { background: var(--ink); color: var(--paper
   .sh-foot-nav { gap: 14px; }
   .sh-foot { justify-content: center; }
   .sh-foot > span:first-child { display: none; } /* the nav is the useful part on a phone; the © line wrapped */
-  .sh-detail { grid-template-columns: 1fr; gap: 24px; padding: 84px 22px 40px; overflow-y: auto; align-content: start; }
-  .sh-close { left: 16px; top: 21px; }
+  .sh-detail { grid-template-columns: 1fr; gap: 22px; padding: 84px 22px 128px; overflow-y: auto; align-content: start; }
+  .sh-close { display: none; }                        /* Close lives in the bottom bar on phones (it would scroll away up here) */
+  .sh-dleft .sh-mask:last-child { display: none; }    /* ...and so does "Get in touch" */
   .sh-dlogo { height: 64px; }
-  .sh-poster { order: -1; height: 46svh; }
-  .sh-dtitle { font-size: 42px; }
+  .sh-poster { order: -1; height: 36svh; }            /* a smaller cover, so the title and summary are on screen sooner */
+  .sh-dtitle { font-size: 38px; }
   .sh-syn { font-size: 16px; }
+  .sh-detail[style*="visibility: visible"] ~ .sh-dock { display: flex; }
 }
 
 html[data-motion="reduce"] .sh-dot { animation: none; }
@@ -316,3 +323,20 @@ html[data-motion="reduce"] .sh-scroll-arrow { animation: none; }
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 160px), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 160px), transparent);
 }
+
+/* ── Detail sheet: bottom bar (phones) ── */
+.sh-dock { display: none; }
+@media (max-width: 767px) {
+  .sh-dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 61; gap: 10px;
+    padding: 16px 16px calc(14px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--sheet) 64%, transparent);
+    animation: sh-dock-in .5s ease 0.95s both;     /* appears once the sheet has finished opening */
+  }
+  .sh-dock-btn { flex: 1; height: 46px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); }
+  .sh-dock-primary { flex: 1.5; border-color: var(--cobalt); color: var(--cobalt); }
+  .sh-dock-primary:active { background: var(--cobalt); color: #fff; }
+  .dark .sh-dock-primary:active { color: #0d0d0d; }
+}
+@keyframes sh-dock-in { from { opacity: 0; transform: translateY(10px); } }
+html[data-motion="reduce"] .sh-dock { animation: none; }

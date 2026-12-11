@@ -714,6 +714,17 @@ const Hero = () => {
           </svg>
         </div>
       </div>
+      {/* Phones: Close and "Get in touch" stay at the bottom of the screen while the sheet scrolls */}
+      <div className="sh-dock">
+        <button type="button" className="sh-lbl sh-dock-btn" onClick={() => api.current.closeDetail?.()}>Close ✕</button>
+        <button
+          type="button"
+          className="sh-lbl sh-dock-btn sh-dock-primary"
+          onClick={() => { api.current.closeDetail?.(); setTimeout(() => scrollToId("contact"), 950); }}
+        >
+          Get in touch →
+        </button>
+      </div>
     </section>
   );
 };
