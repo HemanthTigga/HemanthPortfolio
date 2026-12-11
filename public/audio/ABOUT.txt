@@ -1,0 +1,11 @@
+Ambient music for the site, generated with a free text-to-music model: Stable Audio 3 (Stability AI), run on its public
+Hugging Face Space. Used under the Stability AI Community License (free for personal use and small businesses).
+
+Prompts (generic, no personal information):
+  light: calm uplifting ambient music, soft airy synth pads, gentle felted piano and glass bells, slow tempo, peaceful, hopeful,
+         bright morning light on still water, spacious reverb, major key, no drums, no vocals, seamless loop
+  dark:  calm uplifting ambient music, warm soft pads, tender piano and gentle harp, slow tempo, peaceful, hopeful,
+         a quiet night by a calm pond with a warm glow, spacious reverb, major key, no drums, no vocals, seamless loop
+
+60 seconds each, loudness-matched, encoded as MP3. The site crossfades each pass into the next so it loops without a seam.
+If the files cannot be loaded, the site falls back to the built-in synthesized music (src/lib/music.js).

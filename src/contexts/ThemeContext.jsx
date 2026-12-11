@@ -1,4 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
+import { themeWave } from "../lib/themeWave";
 
 const ThemeContext = createContext({ theme: "dark", toggle: () => {} });
 
@@ -21,8 +23,20 @@ export const ThemeProvider = ({ children }) => {
     localStorage.setItem("theme-explicit", theme);
   }, [theme]);
 
-  const toggle = () =>
-    setTheme((t) => (t === "dark" ? "light" : "dark"));
+  // toggle(event): the wave starts at the clicked button. Without an event it just switches.
+  const toggle = (evt) => {
+    const next = theme === "dark" ? "light" : "dark";
+    const el = evt?.currentTarget;
+    if (!el?.getBoundingClientRect) {
+      setTheme(next);
+      return;
+    }
+    const r = el.getBoundingClientRect();
+    themeWave(r.left + r.width / 2, r.top + r.height / 2, () => {
+      document.documentElement.classList.toggle("dark", next === "dark");
+      flushSync(() => setTheme(next));
+    });
+  };
 
   return (
     <ThemeContext.Provider value={{ theme, toggle, setTheme }}>

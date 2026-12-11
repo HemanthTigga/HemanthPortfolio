@@ -2,13 +2,34 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      /* Runs before first paint: apply the saved theme (default dark) and decide whether to play the opening. */
+      (function () {
+        try {
+          var d = document.documentElement;
+          if (localStorage.getItem("theme-explicit") !== "light") d.classList.add("dark");
+          var m = localStorage.getItem("motion");
+          var reduced = m === "reduce" || (m !== "full" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+          if (!reduced) d.setAttribute("data-intro", "on");
+          /* every load starts at the top, never mid-page */
+          if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+          if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+          window.scrollTo(0, 0);
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      html { background: #eef0ea; }
+      html.dark { background: #0f181a; }
+    </style>
     <!-- Favicon: SVG (modern browsers) with PNG fallback -->
     <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon.svg" />
     <link rel="icon" type="image/png" href="%PUBLIC_URL%/favicon.png" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0D0D12" />
-    <meta name="description" content="Backend engineer building scalable fintech systems using Java and Spring Boot." />
+    <meta name="theme-color" content="#0f181a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eef0ea" media="(prefers-color-scheme: light)" />
+    <meta name="description" content="G. Hemanth Tigga, Java backend engineer building scalable banking and fintech microservices with Spring Boot, Kafka and PostgreSQL." />
     <!--
       manifest.json provides metadata used when your web app is installed on a
       user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
@@ -23,7 +44,21 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
-    <title>G. Hemanth Tigga | Backend Engineer</title>
+    <title>G. Hemanth Tigga | Java &amp; Microservices Engineer</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="G. Hemanth Tigga | Java &amp; Microservices Engineer" />
+    <meta property="og:description" content="Banking-grade backends in Java 17, Spring Boot, Kafka and PostgreSQL. 62% faster APIs, 50K+ daily events, 85%+ test coverage." />
+    <meta name="twitter:card" content="summary" />
+    <!-- Site fonts (non-blocking: print -> all). Manrope (headings), DM Sans (text), DM Mono (small labels). Fall back to system sans / mono. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <meta name="color-scheme" content="dark light" />
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
