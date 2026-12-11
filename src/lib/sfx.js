@@ -68,18 +68,35 @@ const ensure = () => {
   if (ctx.state === "suspended") ctx.resume().catch(() => {});
   return ctx;
 };
+/** True once sound is actually allowed and running (either the browser permitted it on its own, or the first click did). */
+export const audioReady = () => unlocked && !!ctx && ctx.state === "running";
+
+// Sound is on by default. Many browsers (and some embedded views) already let a page play audio without a click; when the
+// audio engine reports "running" by itself, start straight away. Strict browsers keep it "suspended" until a click, and the
+// first click anywhere starts it (see unlock below).
+const autoUnlock = () => {
+  if (unlocked || !enabled || !ctx || ctx.state !== "running") return;
+  unlocked = true;
+  setTimeout(startMusic, 500);
+};
+
 export const warmAudio = () => {
   if (typeof window === "undefined" || !enabled || ctx) return;
-  try { build(); } catch { /* audio is optional */ }
+  try {
+    build();
+    autoUnlock();
+    ctx.addEventListener("statechange", autoUnlock);
+  } catch { /* audio is optional */ }
   // the music (the track download and decode, or the synth) is also prepared ahead of time, in a separate step
   setTimeout(() => { try { if (ctx) ensureMusic(ctx); } catch { /* audio is optional */ } }, 300); // fetch + decode the track now, while the page loads
 };
 
 if (typeof window !== "undefined") {
   const unlock = () => {
+    const first = !unlocked;
     unlocked = true;
     ensure();
-    setTimeout(startMusic, 250); // the first click anywhere starts the music (browsers need a gesture); a beat later, so the click's own animation is never delayed
+    if (first) setTimeout(startMusic, 250); // the first click anywhere starts the music (browsers need a gesture); a beat later, so the click's own animation is never delayed
     ["pointerdown", "keydown", "touchstart"].forEach((e) => window.removeEventListener(e, unlock, true));
   };
   ["pointerdown", "keydown", "touchstart"].forEach((e) => window.addEventListener(e, unlock, true));

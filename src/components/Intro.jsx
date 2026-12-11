@@ -3,7 +3,7 @@ import { gsap, SplitText } from "../lib/gsap";
 import { Fish, PALETTES, TAU, clamp } from "../lib/fish";
 import { circleHole, crestCanvas, rippleFront } from "../lib/themeWave";
 import { startScroll, stopScroll } from "../lib/scroll";
-import { sfx } from "../lib/sfx";
+import { audioReady, sfx } from "../lib/sfx";
 
 /* Opening: a gold droplet falls onto the paper, the water ripples out, "Hemanth Tigga" rises letter by letter while two
    goldfish circle the ripple, then the site is revealed by a circular ripple from the centre.
@@ -106,6 +106,7 @@ const Intro = () => {
     let start = 0;
     let last = 0;
     let impacted = false;
+    let hintSet = false;
     let revealAt = null; // seconds
     let done = false;
     const hole = (r) => circleHole(cx, cy, r, W, H);
@@ -271,7 +272,10 @@ const Intro = () => {
       // ripple crests (after the impact)
       if (impacted) crest.draw(clamp((t - T_IMPACT) / 6.5, 0, 1));
 
-      if (t > 1.2) hintRef.current.style.opacity = revealAt == null ? "1" : "0";
+      if (t > 1.2) {
+        if (!hintSet) { hintSet = true; hintRef.current.textContent = audioReady() ? "Sound on" : "Tap anywhere for sound"; }
+        hintRef.current.style.opacity = revealAt == null ? "1" : "0";
+      }
       if (revealAt == null && t >= T_REVEAL) beginReveal(t);
     };
 

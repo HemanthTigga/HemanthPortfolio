@@ -20,7 +20,7 @@ export const loadTrack = async (ctx, theme) => {
 };
 
 /** buffers: { light?, dark? } (filled in as they load). */
-export const createTrack = (ctx, out, buffers, { dark = false, level = 0.85 } = {}) => {
+export const createTrack = (ctx, out, buffers, { dark = false, level = 0.5 } = {}) => {
   const bus = ctx.createGain();
   bus.gain.value = 0;
   bus.connect(out);

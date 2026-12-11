@@ -55,7 +55,7 @@ export const prepareMusic = (ctx) => {
   }
 };
 
-export const createMusic = (ctx, out, { dark = false, level = 0.52 } = {}) => {
+export const createMusic = (ctx, out, { dark = false, level = 0.3 } = {}) => {
   const mus = ctx.createGain();
   mus.gain.value = 0;
   mus.connect(out);

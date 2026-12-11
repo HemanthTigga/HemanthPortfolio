@@ -3,10 +3,11 @@ import { Moon, Sun } from "lucide-react";
 import { GROUPS, shelfItems as ITEMS } from "../mock/shelf";
 import { profile, RESUME_URL as RESUME } from "../mock/mock";
 import { openPanel } from "../lib/panels";
+import { popLayer, pushLayer } from "../lib/backStack";
 import { useTheme } from "../contexts/ThemeContext";
 import SoundToggle from "./SoundToggle";
 import { sfx } from "../lib/sfx";
-import { getMotionPref, osReduces, reducedMotion, setMotion } from "../lib/motion";
+import { reducedMotion } from "../lib/motion";
 import MotionToggle from "./MotionToggle";
 import { scrollToId, startScroll, stopScroll } from "../lib/scroll";
 import { Cover, CoverContent, Spine, SPINE_TONES } from "./shelf/Art";
@@ -213,10 +214,12 @@ const Hero = () => {
     const clipFor = (rect) =>
       `inset(${rect.top}px ${window.innerWidth - rect.right}px ${window.innerHeight - rect.bottom}px ${rect.left}px round 3px)`;
 
+    let layer = null; // the history entry for the open sheet (so Back closes it)
     const openDetail = () => {
       if (isOpen) return;
       T = Math.round(T);
       isOpen = true;
+      layer = pushLayer(() => { layer = null; doCloseDetail(); });
       sfx.whoosh(1);
       const rect = coverRect();
       prevOverflow = document.body.style.overflow;
@@ -251,7 +254,7 @@ const Hero = () => {
       setTimeout(() => closeBtn.focus({ preventScroll: true }), 50);
     };
 
-    const closeDetail = () => {
+    const doCloseDetail = () => {
       if (!isOpen) return;
       const rect = coverRect();
       sfx.whoosh(-1);
@@ -276,6 +279,13 @@ const Hero = () => {
       };
     };
 
+    // the X, Esc and "Get in touch": go Back if there is a history entry for the sheet, else just close it
+    const closeDetail = () => {
+      if (!isOpen) return;
+      if (layer != null && popLayer(layer)) return;
+      layer = null;
+      doCloseDetail();
+    };
     api.current = { step, jumpTo, openDetail, closeDetail };
 
     /* ───────── frame ───────── */
@@ -444,6 +454,13 @@ const Hero = () => {
     const onClick = (e) => {
       if (suppressClick) { suppressClick = false; return; }
       if (isOpen) return;
+      // a click anywhere on the open cover opens it (not only on its spine or the play ring), using the same
+      // area the custom cursor treats as "open"
+      const rr = root.getBoundingClientRect();
+      if (Math.abs(T - s) < 0.3 && Math.abs(e.clientX - (rr.left + W / 2)) < 0.55 * d && Math.abs(e.clientY - (rr.top + RH / 2)) < 0.55 * H && !e.target.closest("a, button:not(.sh-tape)")) {
+        openDetail();
+        return;
+      }
       const tp = e.target.closest(".sh-tape");
       if (!tp) return;
       const r = rel[Number(tp.dataset.v)];
@@ -621,11 +638,6 @@ const Hero = () => {
       </button>
 
       {/* Footer */}
-      {osReduces() && getMotionPref() === null && (
-        <button type="button" className="sh-lbl sh-box sh-note" onClick={() => setMotion("full")} data-nosfx>
-          Animations are off · Turn on
-        </button>
-      )}
       <div className="sh-foot sh-lbl sh-intro" style={intro(1300)}>
         <span>© {profile.name}</span>
         <button type="button" className="sh-scroll" onClick={goTo("proof")} aria-label="Scroll to the next section">Scroll <span className="sh-scroll-arrow">↓</span></button>

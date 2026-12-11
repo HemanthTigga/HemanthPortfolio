@@ -1,6 +1,7 @@
 // One source of truth for "should things animate?"
-//  · default: follow the system setting (prefers-reduced-motion)
-//  · override: a visitor can turn animations on (or off) with the Motion toggle; remembered, applied on reload
+//  · default: animations ON for everyone (the system "reduce motion" setting is deliberately not used as the default:
+//    Windows turns it on whenever "animation effects" are off, which silently disabled the whole site)
+//  · a visitor can turn animations off (or back on) with the Motion toggle; remembered, applied on reload
 // Everything reads reducedMotion(); CSS reads <html data-motion="reduce|full">.
 const KEY = "motion";
 
@@ -18,7 +19,7 @@ export const getMotionPref = () => {
 
 export const reducedMotion = () => {
   const p = getMotionPref();
-  return p ? p === "reduce" : osReduces();
+  return p === "reduce"; // no saved choice = animations on
 };
 
 export const applyMotionAttr = () => {

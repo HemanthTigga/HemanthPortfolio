@@ -94,10 +94,12 @@ h1, h2, h3, h4, .display, .t-lead { text-wrap: balance; }
 }
 input:focus-visible, textarea:focus-visible { outline: none; }
 
-::selection {
-  background: var(--cobalt);
-  color: hsl(var(--background));
-}
+/* selected text: the theme's accent as a solid highlight, with the page colour as the text (5.5:1 in light, 10:1 in dark) */
+/* selected text: the goldfish orange, with dark text that stays readable on it (7:1 or better in both themes) */
+::selection { background: var(--koi); color: #101010; }
+::-moz-selection { background: var(--koi); color: #101010; }
+html:not(.dark) ::selection { background: color-mix(in srgb, var(--koi) 62%, white); color: #141414; }
+html:not(.dark) ::-moz-selection { background: color-mix(in srgb, var(--koi) 62%, white); color: #141414; }
 
 /* ─── Lenis smooth scroll (see lib/scroll.js) ─── */
 html.lenis, html.lenis body { height: auto; }
@@ -399,7 +401,6 @@ body::before {
 }
 @keyframes aura { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-3vmax, 2.5vmax, 0) scale(1.07); } }
 html[data-motion="reduce"] body::before { animation: none; }
-::selection { background: color-mix(in srgb, var(--koi) 35%, transparent); }
 .nav-resume:hover { background: var(--koi) !important; color: #101010 !important; }
 
 /* goldfish orange: the warm second accent */
